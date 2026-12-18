@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — Zearly Bucket Flower’s</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{{ url_for('admin_dashboard') }}" class="brand-logo">Admin — Zearly Bucket Flower’s.</a>
+        <div class="nav-links">
+            <a href="{{ url_for('katalog') }}" target="_blank">Lihat Toko</a>
+            <a href="{{ url_for('admin_logout') }}" class="btn-admin-nav">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <div class="flash-msg">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <div class="admin-card">
+            <h2 style="margin-bottom: 1rem;">Tambah Produk Buket Baru</h2>
+            <form action="{{ url_for('add_product') }}" method="POST" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label>Nama Buket</label>
+                    <input type="text" name="name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Harga (Rp)</label>
+                    <input type="number" name="price" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Badge (misal: Best Seller / New)</label>
+                    <input type="text" name="badge" class="form-control" value="New">
+                </div>
+                <div class="form-group">
+                    <label>URL Gambar</label>
+                    <input type="url" name="image" class="form-control" placeholder="https://...">
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                    <label>Deskripsi Singkat</label>
+                    <input type="text" name="short_desc" class="form-control" required>
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                    <label>Deskripsi Lengkap</label>
+                    <textarea name="full_desc" class="form-control" rows="2" required></textarea>
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                    <label>Bahan yang Digunakan (pisahkan dengan koma)</label>
+                    <input type="text" name="materials" class="form-control" placeholder="5 Mawar Pink, Kertas Cream, Pita Satin" required>
+                </div>
+                <div style="grid-column: span 2;">
+                    <button type="submit" class="btn-primary">+ Tambah ke Katalog</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="admin-card">
+            <h2>Daftar Produk Saat Ini ({{ products|length }})</h2>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama</th>
+                        <th>Harga</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in products %}
+                    <tr>
+                        <td>{{ p.id }}</td>
+                        <td>{{ p.name }}</td>
+                        <td>Rp {{ "{:,.0f}".format(p.price).replace(",", ".") }}</td>
+                        <td>
+                            <form action="{{ url_for('delete_product', product_id=p.id) }}" method="POST" style="display:inline;">
+                                <button type="submit" style="background:none; border:none; color:#c0392b; cursor:pointer; font-weight:600;">Hapus</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="admin-card">
+            <h2>Pesanan Masuk ({{ orders|length }})</h2>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Pelanggan</th>
+                        <th>No WA</th>
+                        <th>Produk</th>
+                        <th>Catatan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for o in orders %}
+                    <tr>
+                        <td>#{{ o.id }}</td>
+                        <td>{{ o.customer_name }}</td>
+                        <td>{{ o.phone }}</td>
+                        <td>{{ o.product_name }}</td>
+                        <td>{{ o.note }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Belum ada pesanan masuk.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

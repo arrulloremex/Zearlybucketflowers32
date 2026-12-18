@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zearly Bucket Flower’s — Premium Bouquet Shop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div id="floating-flowers-layer"></div>
+
+    <div class="landing-wrapper">
+        <div class="landing-card">
+            <span style="font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-rose-dark); font-weight: 600;">
+                Zearly Bucket Flower’s
+            </span>
+            <div class="typing-container">
+                <span id="typing-target" class="typing-text"></span><span class="cursor"></span>
+            </div>
+            <a href="{{ url_for('katalog') }}" class="btn-primary">
+                Lihat Katalog Bucket ✿
+            </a>
+            <p class="subtitle-hint">
+                Psst.. coba klik bunga-bunga yang berterbangan di layar deh! ✨
+            </p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

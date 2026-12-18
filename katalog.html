@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog — Zearly Bucket Flower’s</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div id="floating-flowers-layer"></div>
+
+    <nav class="navbar">
+        <a href="{{ url_for('index') }}" class="brand-logo">Zearly Bucket Flower’s.</a>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Beranda</a>
+            <a href="{{ url_for('katalog') }}">Katalog</a>
+            <a href="{{ url_for('admin_login') }}" class="btn-admin-nav">Admin</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="section-header">
+            <h1>Koleksi Buket Pilihan</h1>
+            <p>Dirangkai dengan penuh cinta menggunakan warna pastel & cream yang elegan.</p>
+        </div>
+
+        <div class="product-grid">
+            {% for p in products %}
+            <a href="{{ url_for('detail_produk', product_id=p.id) }}" class="product-card">
+                <div class="product-img-wrap">
+                    <img src="{{ p.image }}" alt="{{ p.name }}">
+                    <span class="badge">{{ p.badge }}</span>
+                </div>
+                <div class="product-info">
+                    <h3>{{ p.name }}</h3>
+                    <p>{{ p.short_desc }}</p>
+                    <div class="product-price">Rp {{ "{:,.0f}".format(p.price).replace(",", ".") }}</div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

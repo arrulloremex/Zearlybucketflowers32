@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} — Zearly Bucket Flower’s</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div id="floating-flowers-layer"></div>
+
+    <nav class="navbar">
+        <a href="{{ url_for('index') }}" class="brand-logo">Zearly Bucket Flower’s.</a>
+        <div class="nav-links">
+            <a href="{{ url_for('katalog') }}">← Kembali ke Katalog</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="detail-grid">
+            <div>
+                <img src="{{ product.image }}" alt="{{ product.name }}" class="detail-img">
+            </div>
+            <div>
+                <span class="badge" style="position: static; display: inline-block; margin-bottom: 1rem;">{{ product.badge }}</span>
+                <h1 style="font-size: 2.8rem; margin-bottom: 0.5rem;">{{ product.name }}</h1>
+                <div class="product-price" style="font-size: 1.5rem; margin-bottom: 1.5rem;">
+                    Rp {{ "{:,.0f}".format(product.price).replace(",", ".") }}
+                </div>
+                <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem;">
+                    {{ product.full_desc }}
+                </p>
+
+                <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Bahan yang Digunakan:</h3>
+                <ul class="material-list">
+                    {% for m in product.materials %}
+                    <li>{{ m }}</li>
+                    {% endfor %}
+                </ul>
+
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label>Nama Lengkap Pemesan</label>
+                        <input type="text" id="custName" class="form-control" required placeholder="Contoh: Rina Putri">
+                    </div>
+                    <div class="form-group">
+                        <label>Nomor WhatsApp</label>
+                        <input type="tel" id="custPhone" class="form-control" required placeholder="Contoh: 081234567890">
+                    </div>
+                    <div class="form-group">
+                        <label>Pesan Kartu Ucapan (Opsional)</label>
+                        <textarea id="custNote" class="form-control" rows="2" placeholder="Tulis kata-kata manis di sini..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">
+                        Pesan Buket Ini Sekarang ✿
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script>
+        document.getElementById('orderForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                name: document.getElementById('custName').value,
+                phone: document.getElementById('custPhone').value,
+                note: document.getElementById('custNote').value || "-",
+                product_name: "{{ product.name }}",
+                price: {{ product.price }}
+            };
+            const res = await fetch('/order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            alert(data.message);
+            const formattedPrice = Number(payload.price).toLocaleString('id-ID');
+            const waMessage = [
+                "Halo *Zearly Bucket Flower’s*! 🌸",
+                "Saya ingin memesan buket dengan rincian berikut:",
+                "",
+                `• *Produk:* ${payload.product_name}`,
+                `• *Harga:* Rp ${formattedPrice}`,
+                `• *Nama Pemesan:* ${payload.name}`,
+                `• *No. WhatsApp:* ${payload.phone}`,
+                `• *Pesan Kartu Ucapan:* ${payload.note}`,
+                "",
+                "Mohon informasi ketersediaan dan metode pembayarannya ya. Terima kasih! ✿"
+            ].join("\n");
+            const waText = encodeURIComponent(waMessage);
+            window.open(`https://wa.me/6283898715283?text=${waText}`, '_blank');
+        });
+    </script>
+</body>
+</html>
